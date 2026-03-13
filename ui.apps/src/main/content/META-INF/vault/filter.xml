@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/dispatcherproject/clientlibs"/>
+    <filter root="/apps/dispatcherproject/components"/>
+    <filter root="/apps/dispatcherproject/i18n"/>
+</workspaceFilter>

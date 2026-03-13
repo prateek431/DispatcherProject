@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/dispatcherproject" mode="merge"/>
+    <filter root="/content/dispatcherproject" mode="merge"/>
+    <filter root="/content/dam/dispatcherproject" mode="merge">
+        <exclude pattern="/content/dam/dispatcherproject(/.*)?"/>
+        <include pattern="/content/dam/dispatcherproject/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/dispatcherproject/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/dispatcherproject" mode="merge"/>
+</workspaceFilter>
