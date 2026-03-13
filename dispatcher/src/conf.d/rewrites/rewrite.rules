@@ -7,6 +7,11 @@
 
 Include conf.d/rewrites/default_rewrite.rules
 
+RewriteMap tolower int:tolower
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteRule (.*) ${tolower:$1} [PT]
+
 # rewrite for root redirect
 RewriteRule ^/?$ /content/${CONTENT_FOLDER_NAME}/us/en.html [PT,L]
 
@@ -23,3 +28,13 @@ RewriteCond %{REQUEST_URI} !^/var
 RewriteCond %{REQUEST_URI} !^/conf/(.+\.jpe?g|.+\.png|.+\.svg)$
 RewriteCond %{REQUEST_URI} (.html|.jpe?g|.png|.svg)$
 RewriteRule ^/(.*)$ /content/${CONTENT_FOLDER_NAME}/$1 [PT,L]
+
+
+RewriteRule ^/articles/([^/?]+)$ /content/firstproject/us/en/blog/$1.html? [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^/articles/([^/?]+)$
+RewriteCond %{QUERY_STRING} (^|&)lang=fr(&|$)
+RewriteCond %{QUERY_STRING} (^|&)region=ca(&|$)
+
+RewriteRule ^/articles/([^/?]+)$ /content/firstproject/ca/fr/blog/$1.html? [R=301,L]
+RewriteRule ^/articles/([^/?]+)$ /content/firstproject/us/en/blog/$1.html [R=301,L]
